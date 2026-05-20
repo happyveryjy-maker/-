@@ -1,0 +1,409 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="UTF-8">
+<title>🔬 프루스트 박사의 비밀 실험실 - 방탈출 게임</title>
+<style>
+  * { box-sizing: border-box; margin: 0; padding: 0; }
+  body {
+    font-family: 'Pretendard', -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif;
+    background: linear-gradient(135deg, #1a1a2e 0%, #16213e 50%, #0f3460 100%);
+    color: #e8e8e8;
+    min-height: 100vh;
+    padding: 20px;
+    line-height: 1.7;
+  }
+  .container {
+    max-width: 900px;
+    margin: 0 auto;
+    background: rgba(20, 20, 35, 0.85);
+    border: 2px solid #4a5fb8;
+    border-radius: 16px;
+    padding: 40px;
+    box-shadow: 0 0 40px rgba(74, 95, 184, 0.3);
+  }
+  h1 {
+    text-align: center;
+    color: #ffd369;
+    font-size: 2.2em;
+    margin-bottom: 10px;
+    text-shadow: 0 0 15px rgba(255, 211, 105, 0.5);
+  }
+  .subtitle {
+    text-align: center;
+    color: #a8b8d8;
+    font-style: italic;
+    margin-bottom: 30px;
+  }
+  .story-box {
+    background: rgba(255, 211, 105, 0.08);
+    border-left: 4px solid #ffd369;
+    padding: 20px 25px;
+    margin: 25px 0;
+    border-radius: 8px;
+    font-size: 1.05em;
+  }
+  .story-box h2 {
+    color: #ffd369;
+    margin-bottom: 12px;
+    font-size: 1.3em;
+  }
+  .stage {
+    background: rgba(74, 95, 184, 0.12);
+    border: 1px solid #4a5fb8;
+    border-radius: 12px;
+    padding: 25px;
+    margin: 25px 0;
+    transition: transform 0.2s;
+  }
+  .stage:hover { transform: translateY(-2px); }
+  .stage-header {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+    margin-bottom: 15px;
+  }
+  .stage-num {
+    background: #ffd369;
+    color: #1a1a2e;
+    width: 40px;
+    height: 40px;
+    border-radius: 50%;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-weight: bold;
+    font-size: 1.2em;
+  }
+  .stage-title {
+    color: #ffd369;
+    font-size: 1.3em;
+    font-weight: bold;
+  }
+  .scene {
+    background: rgba(0, 0, 0, 0.25);
+    padding: 15px 20px;
+    border-radius: 8px;
+    margin: 15px 0;
+    font-style: italic;
+    color: #c0d0e8;
+    border-left: 3px solid #6c7ec8;
+  }
+  .question {
+    background: rgba(255, 255, 255, 0.05);
+    padding: 18px 22px;
+    border-radius: 8px;
+    margin: 15px 0;
+    font-size: 1.05em;
+  }
+  .options {
+    list-style: none;
+    margin: 12px 0;
+  }
+  .options li {
+    padding: 8px 12px;
+    margin: 6px 0;
+    background: rgba(255, 255, 255, 0.04);
+    border-radius: 6px;
+    border-left: 3px solid transparent;
+    transition: all 0.2s;
+  }
+  .options li:hover {
+    background: rgba(255, 255, 255, 0.1);
+    border-left-color: #ffd369;
+  }
+  table {
+    width: 100%;
+    border-collapse: collapse;
+    margin: 12px 0;
+    background: rgba(0, 0, 0, 0.2);
+  }
+  th, td {
+    border: 1px solid #4a5fb8;
+    padding: 8px 12px;
+    text-align: center;
+  }
+  th { background: rgba(74, 95, 184, 0.3); color: #ffd369; }
+  details {
+    margin-top: 15px;
+    background: rgba(76, 175, 80, 0.1);
+    border: 1px solid #4caf50;
+    border-radius: 8px;
+    padding: 12px 18px;
+  }
+  summary {
+    cursor: pointer;
+    color: #4caf50;
+    font-weight: bold;
+    font-size: 1.05em;
+    user-select: none;
+  }
+  summary:hover { color: #81c784; }
+  .answer-content {
+    margin-top: 12px;
+    padding-top: 12px;
+    border-top: 1px dashed #4caf50;
+    color: #c8e6c9;
+  }
+  .answer-content strong {
+    color: #ffd369;
+  }
+  .final-box {
+    background: linear-gradient(135deg, rgba(255, 211, 105, 0.15), rgba(255, 100, 100, 0.1));
+    border: 2px dashed #ffd369;
+    padding: 25px;
+    margin: 30px 0;
+    border-radius: 12px;
+    text-align: center;
+  }
+  .final-box h2 {
+    color: #ffd369;
+    margin-bottom: 12px;
+  }
+  .code {
+    font-family: 'Consolas', monospace;
+    font-size: 2em;
+    letter-spacing: 8px;
+    color: #ff6b6b;
+    margin: 15px 0;
+    text-shadow: 0 0 10px rgba(255, 107, 107, 0.5);
+  }
+  .info-table {
+    margin: 20px 0;
+  }
+  .footer {
+    text-align: center;
+    margin-top: 30px;
+    padding-top: 20px;
+    border-top: 1px solid #4a5fb8;
+    color: #888;
+    font-size: 0.9em;
+  }
+  .hint {
+    background: rgba(255, 107, 107, 0.1);
+    border-left: 3px solid #ff6b6b;
+    padding: 10px 15px;
+    margin: 12px 0;
+    border-radius: 6px;
+    font-size: 0.95em;
+    color: #ffb8b8;
+  }
+  @media print {
+    body { background: white; color: black; }
+    .container { background: white; border: 1px solid #333; box-shadow: none; }
+    details[open] { page-break-inside: avoid; }
+  }
+</style>
+</head>
+<body>
+<div class="container">
+
+  <h1>🔬 프루스트 박사의 비밀 실험실</h1>
+  <p class="subtitle">~ 일정 성분비 법칙 방탈출 게임 ~</p>
+  <p class="subtitle">중학교 3학년 과학 1단원 | 제한 시간 45분</p>
+
+  <div class="story-box">
+    <h2>📖 배경 스토리</h2>
+    <p>
+      과학 동아리 답사 도중, 여러분은 100년 전 행방불명된 천재 화학자 <strong>프루스트 박사</strong>의 옛 실험실을 발견했습니다.
+      호기심에 문을 열고 들어선 순간 — <strong>철컹!</strong> 문이 굳게 잠겨버립니다.
+    </p>
+    <p style="margin-top:10px;">
+      벽에 걸린 박사의 낡은 메모에는 이렇게 쓰여 있습니다:
+    </p>
+    <p style="margin-top:10px; padding-left:20px; color:#ffd369; font-style:italic;">
+      "물질은 거짓말을 하지 않는다. 항상 <strong>일정한 비율</strong>로 결합하지.<br>
+      내 5개의 자물쇠를 풀면, 너희도 진리에 도달할 것이다."
+    </p>
+    <p style="margin-top:10px;">
+      탁자 위에는 자물쇠 5개와 비밀 금고가 놓여 있습니다. 각 단계의 정답 번호를 모아 <strong>최종 탈출 코드</strong>를 완성하세요!
+    </p>
+  </div>
+
+  <!-- 단계 1 -->
+  <div class="stage">
+    <div class="stage-header">
+      <div class="stage-num">1</div>
+      <div class="stage-title">첫 번째 자물쇠 — 칠판의 정의</div>
+    </div>
+    <div class="scene">
+      🔍 실험실 입구 칠판에 분필로 쓰인 글씨가 희미하게 보입니다. "____ 법칙: 한 화합물을 구성하는 성분 원소의 질량비는 항상 일정하다."
+    </div>
+    <div class="question">
+      <p><strong>Q1.</strong> 다음 중 <u>일정 성분비 법칙</u>에 대한 설명으로 옳은 것은?</p>
+      <ul class="options">
+        <li>① 화학 반응 전후 물질의 총 질량은 일정하다.</li>
+        <li>② 한 화합물을 이루는 성분 원소의 질량비는 항상 일정하다.</li>
+        <li>③ 기체 반응에서 부피비는 간단한 정수비를 이룬다.</li>
+        <li>④ 화합물은 만드는 방법에 따라 성분비가 달라진다.</li>
+      </ul>
+      <details>
+        <summary>▶ 정답 확인</summary>
+        <div class="answer-content">
+          <p><strong>정답: ②</strong></p>
+          <p>① 은 <strong>질량 보존 법칙</strong>, ③ 은 <strong>기체 반응 법칙</strong>(게이뤼삭)에 대한 설명입니다. ④ 는 잘못된 설명으로, 화합물은 만드는 방법과 무관하게 항상 같은 질량비를 가집니다.</p>
+          <p>🔓 첫 번째 자물쇠 숫자: <strong>2</strong></p>
+        </div>
+      </details>
+    </div>
+  </div>
+
+  <!-- 단계 2 -->
+  <div class="stage">
+    <div class="stage-header">
+      <div class="stage-num">2</div>
+      <div class="stage-title">두 번째 자물쇠 — 물의 비밀</div>
+    </div>
+    <div class="scene">
+      🔍 두 번째 방에서 물이 가득 찬 비커와 함께 노트가 발견됩니다. "물 9g을 분해하면 수소 1g과 산소 8g이 나온다. 그렇다면…"
+    </div>
+    <div class="question">
+      <p><strong>Q2.</strong> 수소 3g과 산소 20g을 반응시켜 물을 만들 때, <u>만들어지는 물의 질량</u>은 몇 g인가?</p>
+      <div class="hint">💡 힌트: 물에서 수소 : 산소 = 1 : 8 (질량비). 어느 쪽이 다 쓰일까요?</div>
+      <ul class="options">
+        <li>① 18g</li>
+        <li>② 21g</li>
+        <li>③ 22.5g</li>
+        <li>④ 23g</li>
+      </ul>
+      <details>
+        <summary>▶ 정답 확인</summary>
+        <div class="answer-content">
+          <p><strong>정답: ③ 22.5g</strong></p>
+          <p>수소 : 산소 = 1 : 8 의 질량비로 결합합니다.</p>
+          <p>• 수소 3g 이 모두 반응하려면 → 산소 24g 필요 (산소 부족!)</p>
+          <p>• 산소 20g 이 모두 반응하려면 → 수소 2.5g 필요 (수소 0.5g 남음)</p>
+          <p>→ 반응한 수소 2.5g + 반응한 산소 20g = <strong>물 22.5g 생성</strong></p>
+          <p>🔓 두 번째 자물쇠 숫자: <strong>4</strong>... 가 아니라 <strong>3</strong>이군요!</p>
+          <p style="color:#ffd369;">※ 보기 번호 ③ → 자물쇠 숫자 <strong>3</strong></p>
+        </div>
+      </details>
+    </div>
+  </div>
+
+  <!-- 단계 3 -->
+  <div class="stage">
+    <div class="stage-header">
+      <div class="stage-num">3</div>
+      <div class="stage-title">세 번째 자물쇠 — 구리의 변신</div>
+    </div>
+    <div class="scene">
+      🔍 푸르스름한 가루(산화구리)가 담긴 도가니 옆에 박사의 실험 기록이 있습니다. "구리 4g 을 완전히 태우면 산화구리(Ⅱ) 5g 이 된다."
+    </div>
+    <div class="question">
+      <p><strong>Q3.</strong> 구리 10g 을 산소와 충분히 반응시켰을 때, 생성되는 산화구리(Ⅱ)의 질량과 반응한 산소의 질량을 옳게 짝지은 것은?</p>
+      <div class="hint">💡 힌트: 구리 : 산소 : 산화구리 = 4 : 1 : 5</div>
+      <ul class="options">
+        <li>① 산화구리 11g, 산소 1g</li>
+        <li>② 산화구리 12.5g, 산소 2.5g</li>
+        <li>③ 산화구리 15g, 산소 5g</li>
+        <li>④ 산화구리 20g, 산소 10g</li>
+      </ul>
+      <details>
+        <summary>▶ 정답 확인</summary>
+        <div class="answer-content">
+          <p><strong>정답: ② 산화구리 12.5g, 산소 2.5g</strong></p>
+          <p>구리 : 산소 = 4 : 1 (질량비), 구리 : 산화구리 = 4 : 5</p>
+          <p>• 구리 10g 과 반응하는 산소 = 10 × (1/4) = <strong>2.5g</strong></p>
+          <p>• 생성된 산화구리 = 10 + 2.5 = <strong>12.5g</strong></p>
+          <p>🔓 세 번째 자물쇠 숫자: <strong>2</strong></p>
+        </div>
+      </details>
+    </div>
+  </div>
+
+  <!-- 단계 4 -->
+  <div class="stage">
+    <div class="stage-header">
+      <div class="stage-num">4</div>
+      <div class="stage-title">네 번째 자물쇠 — 마그네슘 실험표</div>
+    </div>
+    <div class="scene">
+      🔍 벽에 붙은 누렇게 변색된 실험표. 마그네슘을 태워 산화마그네슘을 만든 실험 데이터입니다.
+    </div>
+    <table class="info-table">
+      <tr><th>실험</th><th>마그네슘(g)</th><th>산화마그네슘(g)</th><th>반응한 산소(g)</th></tr>
+      <tr><td>A</td><td>3</td><td>5</td><td>2</td></tr>
+      <tr><td>B</td><td>6</td><td>10</td><td>4</td></tr>
+      <tr><td>C</td><td>9</td><td>?</td><td>?</td></tr>
+    </table>
+    <div class="question">
+      <p><strong>Q4.</strong> 실험 C 에서 생성되는 <u>산화마그네슘의 질량</u>은?</p>
+      <ul class="options">
+        <li>① 12g</li>
+        <li>② 13g</li>
+        <li>③ 14g</li>
+        <li>④ 15g</li>
+      </ul>
+      <details>
+        <summary>▶ 정답 확인</summary>
+        <div class="answer-content">
+          <p><strong>정답: ④ 15g</strong></p>
+          <p>마그네슘 : 산화마그네슘 = 3 : 5 (실험 A, B 모두 동일한 비율)</p>
+          <p>• 마그네슘 9g → 산화마그네슘 = 9 × (5/3) = <strong>15g</strong></p>
+          <p>• 반응한 산소 = 15 − 9 = 6g</p>
+          <p>🔓 네 번째 자물쇠 숫자: <strong>4</strong></p>
+        </div>
+      </details>
+    </div>
+  </div>
+
+  <!-- 단계 5 -->
+  <div class="stage">
+    <div class="stage-header">
+      <div class="stage-num">5</div>
+      <div class="stage-title">다섯 번째 자물쇠 — 박사의 최후 실험</div>
+    </div>
+    <div class="scene">
+      🔍 마지막 방 한가운데 박사의 가장 어려운 문제. "철 7g 과 황 4g 을 섞어 가열했더니 황화철 11g 이 생겼다. 그렇다면…"
+    </div>
+    <div class="question">
+      <p><strong>Q5.</strong> 철 21g 과 황 10g 을 가열할 때, <u>생성되는 황화철의 질량</u>과 <u>남는 물질</u>은?</p>
+      <div class="hint">💡 힌트: 철 : 황 = 7 : 4 의 질량비로 결합합니다.</div>
+      <ul class="options">
+        <li>① 황화철 27.5g, 황 남음</li>
+        <li>② 황화철 27.5g, 철 남음</li>
+        <li>③ 황화철 31g, 남는 물질 없음</li>
+        <li>④ 황화철 27.5g, 철 3.5g 남음</li>
+      </ul>
+      <details>
+        <summary>▶ 정답 확인</summary>
+        <div class="answer-content">
+          <p><strong>정답: ④ 황화철 27.5g, 철 3.5g 남음</strong></p>
+          <p>철 : 황 = 7 : 4 (질량비)</p>
+          <p>• 황 10g 이 모두 반응하려면 → 철 = 10 × (7/4) = 17.5g 필요</p>
+          <p>• 철은 21g 중 17.5g 만 반응 → <strong>철 3.5g 남음</strong></p>
+          <p>• 황화철 = 17.5 + 10 = <strong>27.5g</strong></p>
+          <p>🔓 다섯 번째 자물쇠 숫자: <strong>4</strong></p>
+        </div>
+      </details>
+    </div>
+  </div>
+
+  <!-- 최종 탈출 -->
+  <div class="final-box">
+    <h2>🔓 최종 탈출 코드</h2>
+    <p>5개의 자물쇠에서 얻은 숫자를 순서대로 입력하세요!</p>
+    <div class="code">2 - 3 - 2 - 4 - 4</div>
+    <details style="text-align:left; background:rgba(255,211,105,0.1); border-color:#ffd369;">
+      <summary style="color:#ffd369;">▶ 탈출 성공! 박사의 마지막 메시지</summary>
+      <div class="answer-content" style="color:#fff3c4;">
+        <p>철커덕 — 문이 열리고, 박사의 음성 기록이 흘러나옵니다.</p>
+        <p style="margin-top:10px; font-style:italic;">
+          "잘했다, 젊은 과학자들이여. <strong>일정 성분비 법칙</strong>은 1799년 내가 발견한 자연의 약속이지.
+          어떤 방법으로 만들어도, 한 화합물의 성분 원소 질량비는 변하지 않는다.
+          이 진리가 너희를 어디든 데려다 줄 것이다."
+        </p>
+        <p style="margin-top:10px; text-align:right;">— J. L. 프루스트 (1754–1826)</p>
+      </div>
+    </details>
+  </div>
+
+  <div class="footer">
+    <p>📚 중학교 3학년 과학 | 1단원 화학 반응의 규칙 | 일정 성분비 법칙</p>
+    <p>🎮 방탈출형 학습 콘텐츠 · 제한 시간 권장: 45분</p>
+  </div>
+
+</div>
+</body>
+</html>
